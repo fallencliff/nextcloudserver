@@ -20,6 +20,7 @@ node_modules/
 !/apps/admin_audit
 !/apps/appstore
 !/apps/cloud_federation_api
+!/apps/cmcc_core
 !/apps/comments
 !/apps/contactsinteraction
 !/apps/dashboard

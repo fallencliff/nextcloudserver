@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!--
+  - SPDX-FileCopyrightText: 2026 CMCC
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>cmcc_core</id>
+	<name>CMCC Core Integration</name>
+	<summary>CMCC internal integration: unified IdM sync, organization tree, file governance and audit.</summary>
+	<description><![CDATA[
+Internal customization app for CMCC. Provides:
+- Pluggable user/group backend backed by the CMCC unified identity center (IdM).
+- Provisioning HTTP endpoints for HR / IdM to push lifecycle events (join / move / leave).
+- File and share audit listeners that forward events to the corporate audit pipeline.
+- A custom Workflow Engine operation skeleton to enforce file governance policies
+  (e.g. block external share for tagged files).
+- An occ command for full / incremental reconciliation with the upstream IdM.
+- An admin settings page for endpoint and credential configuration.
+
+This is a scaffold: business-specific code lives in clearly marked TODO blocks.
+	]]></description>
+
+	<version>0.1.0</version>
+	<licence>agpl</licence>
+	<author>CMCC</author>
+	<namespace>CmccCore</namespace>
+
+	<types>
+		<authentication/>
+		<filesystem/>
+		<logging/>
+	</types>
+
+	<category>customization</category>
+	<category>integration</category>
+
+	<bugs>https://example.cmcc.internal/cmcc_core/issues</bugs>
+
+	<dependencies>
+		<nextcloud min-version="35" max-version="35"/>
+	</dependencies>
+
+	<commands>
+		<command>OCA\CmccCore\Command\Sync</command>
+	</commands>
+
+	<settings>
+		<admin>OCA\CmccCore\Settings\Admin</admin>
+		<admin-section>OCA\CmccCore\Settings\AdminSection</admin-section>
+	</settings>
+</info>
